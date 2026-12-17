@@ -100,3 +100,69 @@ plt.grid(True)
 plt.show()
 
 print("\nProgram executed successfully.")
+
+
+
+
+
+Q.1import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# Load dataset from PC
+data = pd.read_csv("C:\\Users\\adity\\Downloads\\Iris (2).csv")
+
+# Display dataset
+print(data.head())
+
+# Separate input and output
+X = data.iloc[:, :-1].values
+y = data.iloc[:, -1].values
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create KNN model
+knn = KNeighborsClassifier(n_neighbors=5)
+
+# Train model
+knn.fit(X_train, y_train)
+
+# Prediction
+y_pred = knn.predict(X_test)
+
+# Display accuracy
+print("Actual Values:", y_test)
+print("Predicted Values:", y_pred)
+
+print("Accuracy:",
+      accuracy_score(y_test, y_pred) * 100, "%")
+
+# Confusion Matrix
+print("Confusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+
+# Graph
+plt.scatter(X_test[:, 0], X_test[:, 1],
+            c=pd.factorize(y_test)[0], cmap='viridis')
+
+plt.xlabel("Sepal Length")
+plt.ylabel("Sepal Width")
+plt.title("KNN Iris Dataset")
+plt.show()
+
+# Actual vs Predicted graph
+plt.figure()
+plt.plot(pd.factorize(y_test)[0], 'o-', label="Actual")
+plt.plot(pd.factorize(y_pred)[0], 'x--', label="Predicted")
+plt.xlabel("Test Samples")
+plt.ylabel("Flower Class")
+plt.title("Actual vs Predicted")
+plt.legend()
+plt.grid()
+plt.show()
